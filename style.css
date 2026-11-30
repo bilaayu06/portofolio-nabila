@@ -1,0 +1,430 @@
+/* ===== TEMA & VARIABEL ===== */
+:root {
+    --bg: #0b1426;
+    --panel: #111d33;
+    --card-bg: #0d192d;
+    --cyan: #ffffff;      /* Mode Gelap: Elemen utama / judul menjadi putih */
+    --lime: #bef264;      /* Warna Hijau Aksen */
+    --text: #ffffff;      /* Teks putih bersih di mode gelap */
+    --muted: #94a3b8;
+    --border: #1e2d4a;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Garis Hijau yang Gerak (Progress Bar) */
+#progressPorto {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: var(--lime);
+    z-index: 9999;
+    transition: width 0.1s ease-out;
+}
+
+/* ===== HEADER & NAVIGASI ===== */
+header {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+    background: rgba(15, 25, 45, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.badge-tema {
+    background: var(--lime) !important;
+    color: #0b1426 !important;
+    border-radius: 20px !important;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+nav a:hover,
+nav a.aktif {
+    background: var(--cyan);
+    color: var(--bg);
+}
+
+.tombol-tema-wrapper {
+    width: 100%;
+    text-align: center;
+    margin-top: 5px;
+}
+
+#tombolTema {
+    background: var(--lime);
+    color: #0b1426;
+    font-size: 14px;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== SEKSI UTAMA ===== */
+main section {
+    min-height: 320px;
+    padding: clamp(24px, 4vw, 40px);
+    margin: 24px 0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: radial-gradient(circle at top right, #172a4a, var(--panel) 60%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: muncul 0.4s ease;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+main section h1,
+main section h2 {
+    color: var(--cyan); /* Judul mengikuti warna --cyan (putih di gelap, hitam di terang) */
+    margin-top: 0;
+}
+
+main section h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 10px;
+}
+
+main section h2 {
+    font-size: 2rem;
+}
+
+main section h3 {
+    color: var(--lime);
+}
+
+/* Button Umum */
+button {
+    background: var(--cyan);
+    color: var(--bg);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Tentang Saya */
+.about-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.foto img {
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid var(--cyan);
+}
+
+/* Keahlian Interaktif */
+#keahlian ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#keahlian li {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#keahlian li:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+    transform: translateY(-3px);
+}
+
+#detailSkill {
+    margin-top: 15px;
+    padding: 16px;
+    border-left: 3px solid var(--lime);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 8px;
+}
+
+/* ===== PROYEK ===== */
+.sub-title {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.proyek-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kartuProyek {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.kartuProyek:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+.kartuProyek summary {
+    padding: 18px 24px;
+    cursor: pointer;
+    color: var(--cyan);
+    font-size: 1.1rem;
+    font-weight: 700;
+    list-style: none;
+}
+
+.kartuProyek summary::-webkit-details-marker {
+    display: none;
+}
+
+.proyek-detail {
+    padding: 0 24px 20px 24px;
+    color: var(--text);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 5px;
+}
+
+/* Formulir Kontak */
+#kontak form input,
+#kontak form textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 6px;
+}
+
+#kontak form input:focus,
+#kontak form textarea:focus {
+    outline: 2px solid var(--cyan);
+}
+
+.notif-pesan {
+    margin-top: 10px;
+    color: var(--lime);
+    display: none;
+}
+
+/* Footer */
+footer {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 30px;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+footer h3 {
+    color: var(--cyan);
+    margin-top: 0;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--cyan);
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+/* ===== TEMA TERANG (LIGHT MODE) ===== */
+body.temaTerang {
+    --bg: #f1f5f9;
+    --panel: #ffffff;
+    --card-bg: #ffffff;
+    --text: #0f172a;      /* Teks hitam di mode terang */
+    --muted: #475569;
+    --border: #cbd5e1;
+    --cyan: #000000;      /* Mode Terang: Elemen utama / judul menjadi hitam */
+}
+
+/* Header di mode terang menjadi putih bersih */
+body.temaTerang header {
+    background: #ffffff !important;
+    border-color: var(--border);
+}
+
+body.temaTerang main section {
+    background: linear-gradient(135deg, #ffffff, #e2e8f0);
+}
+
+body.temaTerang nav a.aktif,
+body.temaTerang button {
+    color: #ffffff !important; 
+    background: #000000 !important;
+}
+
+body.temaTerang #keahlian li,
+body.temaTerang #detailSkill {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+body.temaTerang #kontak form input,
+body.temaTerang #kontak form textarea {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== KARTU PENDIDIKAN ===== */
+.pendidikan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.kartuPendidikan {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.kartuPendidikan:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+.edu-icon {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--cyan);
+    padding: 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+}
+
+.edu-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.edu-tahun {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.kartuPendidikan h3 {
+    color: var(--text);
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.edu-instansi {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+}

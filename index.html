@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Nabila</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Garis Hijau yang Gerak (Progress Bar Scroll) -->
+    <div id="progressPorto"></div>
+
+    <header>
+        <!-- Tombol Status Tema Kiri -->
+        <button id="statusTema" class="badge-tema" type="button">☀️ Tema terang</button>
+
+        <nav>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang Saya</a></li>
+                <li><a href="#pendidikan">Pendidikan</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+
+        <!-- Tombol Ganti Tema Tengah -->
+        <div class="tombol-tema-wrapper">
+            <button id="tombolTema" type="button">Ganti Tema</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- BERANDA -->
+        <section id="beranda">
+            <h1>Nabila</h1>
+            <h2>Mahasiswa Ilmu Komputer</h2>
+            <p>Selamat datang di website pertama saya.</p>
+
+            <!-- Tombol unduh CV terhubung langsung ke file PDF CV kamu -->
+            <a href="CV_NABILA AYU.pdf" target="_blank" style="margin-top: 15px; display: inline-block;">
+                <button type="button">Unduh CV Saya</button>
+            </a>
+        </section>
+
+        <!-- TENTANG SAYA -->
+        <section id="tentang">
+            <h2>Tentang Saya</h2>
+
+            <div class="about-container">
+                <div class="foto">
+                    <img src="Foto saya.jpeg" alt="Foto profil Nabila">
+                </div>
+                <div class="about-text">
+                    <p>
+                        <b>Halo! Nama saya Nabila Ayu Suryaningtyas.</b><br>
+                        Saya lahir di <i>Sukabumi</i> dan saat ini sedang menempuh pendidikan S1 di Program Studi Pendidikan Ilmu Komputer, Universitas Pendidikan Indonesia.
+                    </p>
+                    <p>
+                        Saya merupakan mahasiswa yang aktif dalam kegiatan organisasi kampus dan kepanitiaan. Memiliki pengalaman yang kuat dalam bidang administrasi organisasi, koordinasi kegiatan, serta pengelolaan program kerja pengembangan mahasiswa. Selain itu, saya juga berpengalaman sebagai <i>Host Live</i> dan penjualan produk UMKM yang telah mengasah kemampuan komunikasi, pelayanan pelanggan, promosi produk, serta pengelolaan transaksi dan pesanan secara efektif.
+                    </p>
+                    <p>
+                        Terampil dalam berinteraksi dengan publik, bekerja secara teliti, serta mampu beradaptasi dengan baik saat bekerja dalam tim maupun mandiri. Dengan komitmen tinggi untuk terus berkembang, saya selalu siap memberikan kontribusi positif dalam lingkungan kerja maupun akademik.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENDIDIKAN -->
+        <section id="pendidikan">
+            <h2>Pendidikan</h2>
+            <p class="sub-title">Riwayat jejak pendidikan formal dan akademik saya.</p>
+
+            <div class="pendidikan-list">
+                <!-- Kartu Pendidikan 1 -->
+                <div class="kartuPendidikan">
+                    <div class="edu-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <div class="edu-info">
+                        <span class="edu-tahun">2025 - Sekarang</span>
+                        <h3>Pendidikan Ilmu Komputer (IP 3,40)</h3>
+                        <p class="edu-instansi">Universitas Pendidikan Indonesia</p>
+                    </div>
+                </div>
+
+                <!-- Kartu Pendidikan 2 -->
+                <div class="kartuPendidikan">
+                    <div class="edu-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+                    </div>
+                    <div class="edu-info">
+                        <span class="edu-tahun">2022 - 2025</span>
+                        <h3>Sekolah Menengah Atas</h3>
+                        <p class="edu-instansi">SMAN 1 Cidahu, Kab. Sukabumi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEAHLIAN (Hard Skills & Soft Skills dari CV) -->
+        <section id="keahlian">
+            <h2>Keahlian</h2>
+            <p>Berikut adalah berbagai keahlian saya (klik untuk melihat detail):</p>
+
+            <h3 style="margin-top: 20px;">Hard Skills</h3>
+            <ul>
+                <li onclick="tampilDetail('Microsoft Office: Terbiasa mengoperasikan Microsoft Word, PowerPoint, dan Excel untuk pengolahan data serta dokumen.')">Microsoft Office</li>
+                <li onclick="tampilDetail('Google Workspace: Terampil menggunakan berbagai alat penunjang produktivitas berbasis Google.')">Google Workspace</li>
+                <li onclick="tampilDetail('Administrasi Organisasi: Berpengalaman mengelola administrasi, surat-menyurat, proposal, dan notulensi rapat di BEM.')">Administrasi Organisasi</li>
+                <li onclick="tampilDetail('Penyusunan Laporan: Mampu menyusun laporan kegiatan dan dokumentasi secara sistematis dan terperinci.')">Penyusunan Laporan</li>
+                <li onclick="tampilDetail('Dasar Pemrograman: Memahami fondasi logika pemrograman komputer.')">Dasar Pemrograman</li>
+                <li onclick="tampilDetail('Pengelolaan Dokumen & Arsip: Terampil mengelola arsip dan dokumen digital secara rapi.')">Pengelolaan Dokumen Digital</li>
+                <li onclick="tampilDetail('Pelayanan Pelanggan (Customer Service): Mampu melayani dan menjawab pertanyaan pelanggan dengan cepat dan ramah.')">Pelayanan Pelanggan</li>
+                <li onclick="tampilDetail('Live Selling & Host Live: Berpengalaman menjadi host live untuk mempromosikan dan menjual produk UMKM secara interaktif.')">Live Selling & Host Live</li>
+                <li onclick="tampilDetail('Pengelolaan Media Sosial & Data: Memahami dasar pengelolaan media sosial serta manajemen data transaksi.')">Pengelolaan Media Sosial & Data</li>
+            </ul>
+
+            <h3 style="margin-top: 25px;">Soft Skills</h3>
+            <ul>
+                <li onclick="tampilDetail('Leadership: Memiliki jiwa kepemimpinan, terbukti dari peran sebagai wakil koordinator lapangan dan pengurus organisasi.')">Leadership</li>
+                <li onclick="tampilDetail('Teamwork: Mampu berkolaborasi secara aktif, berkoordinasi, dan bekerja sama dalam tim.')">Teamwork</li>
+                <li onclick="tampilDetail('Communication: Memiliki kemampuan komunikasi yang baik dalam berinteraksi dengan publik maupun tim.')">Communication</li>
+                <li onclick="tampilDetail('Time Management: Mampu mengatur dan menjalankan kegiatan sesuai jadwal serta timeline yang ditetapkan.')">Time Management</li>
+                <li onclick="tampilDetail('Problem Solving & Adaptability: Mampu menghadapi kendala di lapangan dan beradaptasi dengan cepat.')">Problem Solving & Adaptability</li>
+                <li onclick="tampilDetail('Public Speaking: Terampil berbicara di depan umum serta memandu jalannya kegiatan.')">Public Speaking</li>
+                <li onclick="tampilDetail('Organizational Management & Responsibility: Bertanggung jawab penuh terhadap pengelolaan program kerja dan tugas yang diemban.')">Organizational Management</li>
+                <li onclick="tampilDetail('Fast Learning & Negotiation: Cepat memahami hal baru serta memiliki kemampuan persuasi yang baik.')">Fast Learning & Negotiation</li>
+            </ul>
+
+            <div id="detailSkill">
+                <em>Klik salah satu keahlian di atas untuk melihat detailnya.</em>
+            </div>
+        </section>
+
+        <!-- PROYEK -->
+        <section id="proyek">
+            <h2>Lab Proyek</h2>
+            <p class="sub-title">Pilih proyek untuk membuka detailnya.</p>
+
+            <div class="proyek-list">
+                <details class="kartuProyek">
+                    <summary>► 01 / Website Portofolio Pribadi</summary>
+                    <div class="proyek-detail">
+                        <p>Website portofolio interaktif yang dibangun menggunakan HTML, CSS kustom, dan JavaScript interaktif dengan fitur ganti tema.</p>
+                    </div>
+                </details>
+
+                <details class="kartuProyek">
+                    <summary>► 02 / Website Sistem Informasi Perpustakaan Digital</summary>
+                    <div class="proyek-detail">
+                        <p>Platform berbasis web yang dirancang untuk membantu pengelolaan pencarian buku, pencatatan katalog digital, serta riwayat peminjaman bagi pengguna secara praktis.</p>
+                    </div>
+                </details>
+
+                <details class="kartuProyek">
+                    <summary>► 03 / Media Pembelajaran Interaktif</summary>
+                    <div class="proyek-detail">
+                        <p>Aplikasi media pembelajaran berbasis web untuk membantu pemahaman materi dasar pemrograman dan algoritma komputer.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- KONTAK -->
+        <section id="kontak">
+            <h2>Kontak</h2>
+
+            <p>Silahkan hubungi saya melalui kontak ini atau isi formulir yang sudah saya kerjakan.</p>
+            <p><strong>Email:</strong> Nabilaayu06@student.upi.edu</p>
+            <p>
+                <strong>WhatsApp:</strong>
+                <a href="https://wa.me/6281214742697/" target="_blank">+6281214742697</a>
+            </p>
+
+            <br>
+            <h3>Kirim Pesan</h3>
+
+            <form id="formKontak">
+                <p>
+                    <label for="nama">Nama Lengkap:</label>
+                    <input type="text" id="nama" name="nama" required>
+                </p>
+
+                <p>
+                    <label for="email">Alamat Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </p>
+
+                <p>
+                    <label for="pesan">Pesan:</label>
+                    <textarea id="pesan" rows="4" required></textarea>
+                </p>
+
+                <button type="submit">Kirim Pesan</button>
+            </form>
+            <p id="notifPesan" class="notif-pesan">Pesan berhasil dikirim! Terima kasih.</p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>Navigasi Cepat</h3>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Saya</a></li>
+                    <li><a href="#pendidikan">Pendidikan</a></li>
+                    <li><a href="#keahlian">Keahlian</a></li>
+                    <li><a href="#proyek">Proyek</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Media Sosial</h3>
+                <ul>
+                    <li><a href="https://www.instagram.com/bilaayu_06/" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.linkedin.com/in/nabila-ayu-7b2851380" target="_blank">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="copyright">
+            <b>&copy; 2026 Nabila Ayu. Semua hak cipta dilindungi.</b>
+        </p>
+    </footer>
+
+</body>
+</html>
