@@ -86,3 +86,42 @@ if (formKontak) {
         }
     });
 }
+
+// 5. Hamburger Menu untuk Tampilan HP
+
+const tombolMenuMobile = document.getElementById('menuToggle');
+const navigasiMobile = document.getElementById('navMenu');
+const headerMobile = document.querySelector('header');
+
+// Membuka dan menutup menu
+if (tombolMenuMobile && navigasiMobile && headerMobile) {
+
+    tombolMenuMobile.addEventListener('click', () => {
+
+        const menuTerbuka = headerMobile.classList.toggle('menu-buka');
+
+        tombolMenuMobile.setAttribute(
+            'aria-expanded',
+            menuTerbuka
+        );
+
+        tombolMenuMobile.setAttribute(
+            'aria-label',
+            menuTerbuka ? 'Tutup menu' : 'Buka menu'
+        );
+    });
+
+    // Menutup menu setelah salah satu navigasi dipilih
+    navigasiMobile.querySelectorAll('a').forEach((link) => {
+
+        link.addEventListener('click', () => {
+
+            headerMobile.classList.remove('menu-buka');
+
+            tombolMenuMobile.setAttribute('aria-expanded', 'false');
+
+            tombolMenuMobile.setAttribute('aria-label', 'Buka menu');
+        });
+
+    });
+}
